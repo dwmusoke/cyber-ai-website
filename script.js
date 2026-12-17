@@ -37,9 +37,21 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const interest = String(data.get('interest') || 'your request');
-      if (note) note.textContent = `Thanks${name ? ', ' + name : ''}! Your request for "${interest}" has been captured in this demo. Connect this form to your backend or email service.`;
+      const get = (key) => String(data.get(key) || '').trim();
+      const name = get('name');
+      const interest = get('interest') || 'General enquiry';
+      const subject = `Website enquiry: ${interest}`;
+      const body = [
+        `Name: ${name}`,
+        `Email: ${get('email')}`,
+        get('company') ? `Company: ${get('company')}` : '',
+        `Interest: ${interest}`,
+        '',
+        get('message'),
+      ].filter(Boolean).join('\n');
+      const mailto = `mailto:dmusoke@benboydconsult.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      if (note) note.textContent = `Thanks${name ? ', ' + name : ''}! Your email app should open with your request ready to send. If it doesn't, email dmusoke@benboydconsult.com or call +256 776 182 027.`;
       form.reset();
     });
   }
