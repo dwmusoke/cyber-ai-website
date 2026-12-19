@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cyber underwriting, risk transfer, incident response, impact analysis and claims workflow by Ben Boyd Consult.">
+  <meta name="theme-color" content="#060912">
+  <title>Underwriting &amp; Incident Workflow | Ben Boyd Consult</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Ben Boyd Consult home">
+        <span class="brand-mark">BB</span>
+        <span class="brand-name">Ben Boyd <span>Consult</span></span>
+      </a>
+      <div class="mode-toggle" role="group" aria-label="Workspace mode">
+        <button type="button" class="mode-btn active" data-mode="client" aria-pressed="true">Client intake</button>
+        <button type="button" class="mode-btn" data-mode="advisor" aria-pressed="false">Advisor review</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <section class="intro">
+      <p class="eyebrow"><span class="dot"></span> Cyber Insurance Advocacy</p>
+      <h1>Underwriting &amp; Incident <span class="accent">Workflow</span></h1>
+      <p class="lead">Score the controls insurers underwrite, map what can be transferred, run incident response, analyse impact, and keep Legal, Board and Technical coordinated. Everything runs in this browser.</p>
+      <p class="privacy-note" role="note">🔒 Nothing is uploaded to a server. Data leaves the page only when you export it, save a draft, or open an email.</p>
+    </section>
+
+    <div class="layout">
+      <div class="form-col">
+        <nav class="tabs" role="tablist" aria-label="Workflow sections">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="intake">Intake &amp; Score</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="transfer">Risk Transfer</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="incident">Incident Response</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="impact">Impact Analysis</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="workflow">Workflow &amp; Reviews</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="coordination">Coordination</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="markets">Markets</button>
+        </nav>
+
+        <!-- ============ INTAKE ============ -->
+        <section class="tab-panel active" id="tab-intake" role="tabpanel">
+          <div class="card">
+            <h2>Organisation profile</h2>
+            <div class="field-grid">
+              <label>Organisation <input type="text" id="org_name" placeholder="Acme Logistics Ltd"></label>
+              <label>Contact name <input type="text" id="contact_name" placeholder="Jane Doe"></label>
+              <label>Contact email <input type="email" id="contact_email" placeholder="jane@company.com"></label>
+              <label>Sector
+                <select id="sector">
+                  <option value="">Select…</option>
+                  <option>Financial services</option>
+                  <option>Healthcare</option>
+                  <option>Manufacturing &amp; industrial</option>
+                  <option>Transport &amp; logistics</option>
+                  <option>Aviation &amp; aerospace</option>
+                  <option>Technology &amp; SaaS</option>
+                  <option>Professional services</option>
+                  <option>Construction &amp; infrastructure</option>
+                  <option>Retail &amp; e-commerce</option>
+                  <option>Education</option>
+                  <option>Government &amp; public sector</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>Employees
+                <select id="employees">
+                  <option value="">Select…</option>
+                  <option>1–50</option><option>51–200</option><option>201–500</option>
+                  <option>501–2,000</option><option>2,001–10,000</option><option>10,000+</option>
+                </select>
+              </label>
+              <label>Annual revenue
+                <select id="revenue">
+                  <option value="">Select…</option>
+                  <option>Under $10M</option><option>$10–50M</option><option>$50–100M</option>
+                  <option>$100–500M</option><option>$500M–1B</option><option>Over $1B</option>
+                </select>
+              </label>
+              <label>Sensitive records held
+                <select id="records">
+                  <option value="">Select…</option>
+                  <option>Under 10k</option><option>10k–100k</option><option>100k–500k</option>
+                  <option>500k–1M</option><option>1M–10M</option><option>Over 10M</option>
+                </select>
+              </label>
+              <label>Availability requirement
+                <select id="availability">
+                  <option value="">Select…</option>
+                  <option>Standard (days)</option><option>High (hours)</option><option>Critical (minutes, 24/7)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="questionnaire"></div>
+
+          <div class="card">
+            <h2>Incident &amp; insurance history</h2>
+            <div class="field-grid">
+              <label>Cyber incident in the last 3 years
+                <select id="prior_incident"><option value="">Select…</option><option>no</option><option>yes</option></select>
+              </label>
+              <label>Ransomware incident ever
+                <select id="ransomware_history"><option value="">Select…</option><option>no</option><option>yes</option></select>
+              </label>
+              <label>Claim declined or disputed
+                <select id="declined_claim"><option value="">Select…</option><option>no</option><option>yes</option><option>unsure</option></select>
+              </label>
+              <label>Current cover limit <input type="text" id="current_limit" placeholder="e.g. $2,000,000"></label>
+              <label>Policy expiry <input type="date" id="policy_expiry"></label>
+            </div>
+          </div>
+
+          <div class="card advisor-only">
+            <h2>Advisor decision</h2>
+            <div class="field-grid">
+              <label>Recommendation
+                <select id="decision">
+                  <option value="">Not yet decided</option>
+                  <option value="accept">Accept as submitted</option>
+                  <option value="accept_conditions">Accept with conditions</option>
+                  <option value="refer">Refer to underwriter</option>
+                  <option value="decline">Decline / not insurable yet</option>
+                </select>
+              </label>
+              <label>Suggested limit <input type="text" id="suggested_limit" placeholder="e.g. $3,000,000"></label>
+              <label>Suggested retention <input type="text" id="suggested_retention" placeholder="e.g. $25,000"></label>
+              <label>Advisor <input type="text" id="advisor_name" placeholder="Musoke David"></label>
+              <label class="span-2">Conditions / sublimits
+                <textarea id="conditions" rows="3" placeholder="e.g. MFA on all admin access within 60 days"></textarea>
+              </label>
+              <label class="span-2">Final notes
+                <textarea id="final_notes" rows="3" placeholder="Rationale, caveats, and next steps"></textarea>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ RISK TRANSFER ============ -->
+        <section class="tab-panel" id="tab-transfer" role="tabpanel" hidden>
+          <div class="card">
+            <h2>What can be transferred?</h2>
+            <p class="section-desc">Map each breach exposure to the cover line that can respond. "Retained" means it stays on your balance sheet. Marks are a starting position: confirm against the actual policy wording, exclusions and sublimits.</p>
+            <div class="transfer-summary" id="transfer-summary"></div>
+          </div>
+          <div class="card table-card">
+            <div id="transfer-table"></div>
+          </div>
+          <div class="card callout">
+            <h3>Policy wording checks before you rely on transfer</h3>
+            <ul class="plain-list">
+              <li>Is ransomware/extortion covered, sublimited, or excluded? Is payment subject to sanctions screening?</li>
+              <li>Are "dependent business interruption" and cloud-provider outages covered, and after what waiting period?</li>
+              <li>Does social engineering / funds-transfer fraud sit under Cyber, Crime, or a separate endorsement?</li>
+              <li>Are regulatory fines covered where lawful, and what is the defense-cost treatment outside the limit?</li>
+              <li>What are the notification deadlines, approved-vendor requirements and prior-incident exclusions?</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ INCIDENT RESPONSE ============ -->
+        <section class="tab-panel" id="tab-incident" role="tabpanel" hidden>
+          <div class="card">
+            <h2>Incident response playbook</h2>
+            <p class="section-desc">Pick the incident type. Tick items as you execute them; progress is included in your exported report.</p>
+            <div class="chip-grid" id="incident-types"></div>
+            <div class="incident-progress">
+              <div class="progress"><div id="incident-bar" class="progress-fill"></div></div>
+              <span id="incident-progress-label">0 of 0 complete</span>
+            </div>
+          </div>
+          <div class="card" id="incident-playbook"></div>
+          <div class="card callout">
+            <h3>Notification triggers (confirm with counsel)</h3>
+            <ul class="plain-list">
+              <li><strong>Uganda:</strong> Data Protection and Privacy Act 2019; notify affected data subjects and the regulator without undue delay after a breach.</li>
+              <li><strong>Kenya:</strong> Data Protection Act 2019; notify the ODPC where personal data is breached, without undue delay.</li>
+              <li><strong>GDPR (EU/UK):</strong> 72 hours to the supervisory authority, sooner if feasible; data subjects without undue delay when high risk.</li>
+              <li><strong>NIS2:</strong> 24-hour early warning, 72-hour incident notification, one-month final report for in-scope entities.</li>
+              <li><strong>Sector rules:</strong> HIPAA (60 days), PCI-DSS, SEC material-incident disclosure (8-K, four business days), financial regulators.</li>
+              <li><strong>Contractual:</strong> customer and vendor breach-notification clauses often have shorter clocks than the law.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ IMPACT ============ -->
+        <section class="tab-panel" id="tab-impact" role="tabpanel" hidden>
+          <div class="card">
+            <h2>Impact analysis</h2>
+            <p class="section-desc">Rough-order scenario modelling to size a breach and see how much insurance actually absorbs. Edit every assumption; defaults are illustrative.</p>
+            <div class="field-grid">
+              <label>Incident type
+                <select id="imp_type">
+                  <option value="ransomware">Ransomware</option>
+                  <option value="breach">Data breach</option>
+                  <option value="bec">BEC / funds transfer</option>
+                  <option value="thirdparty">Third-party / supply chain</option>
+                  <option value="ddos">DDoS / outage</option>
+                </select>
+              </label>
+              <label>Records affected <input type="number" id="imp_records" min="0" step="1000" value="50000"></label>
+              <label>Notification cost / record ($) <input type="number" id="imp_notif" min="0" step="0.5" value="2"></label>
+              <label>Credit monitoring / record ($) <input type="number" id="imp_monitor" min="0" step="0.5" value="4"></label>
+              <label>% records monitored <input type="number" id="imp_monitor_pct" min="0" max="100" value="15"></label>
+              <label>Downtime (hours) <input type="number" id="imp_downtime" min="0" value="72"></label>
+              <label>Revenue / day ($) <input type="number" id="imp_revenue" min="0" value="200000"></label>
+              <label>Gross margin (%) <input type="number" id="imp_margin" min="0" max="100" value="30"></label>
+              <label>IR / forensics ($) <input type="number" id="imp_ir" min="0" value="50000"></label>
+              <label>Legal fees ($) <input type="number" id="imp_legal" min="0" value="30000"></label>
+              <label>Regulatory exposure
+                <select id="imp_reg">
+                  <option value="0">None expected</option>
+                  <option value="50000">Low ($50k)</option>
+                  <option value="250000" selected>Medium ($250k)</option>
+                  <option value="1000000">High ($1M)</option>
+                </select>
+              </label>
+              <label>Ransom demand ($, scenario only) <input type="number" id="imp_ransom" min="0" value="0"></label>
+              <label>Third-party claims estimate ($) <input type="number" id="imp_thirdparty" min="0" value="0"></label>
+              <label>Insurance limit ($) <input type="number" id="imp_limit" min="0" value="2000000"></label>
+              <label>Retention / deductible ($) <input type="number" id="imp_retention" min="0" value="25000"></label>
+            </div>
+            <button type="button" class="btn btn-primary" id="imp_calc">Calculate impact</button>
+            <p class="mini-note">Ransomware demand is shown as a scenario line only; payment decisions require legal, insurer and sanctions approval.</p>
+          </div>
+          <div class="card" id="impact-results" aria-live="polite"></div>
+        </section>
+
+        <!-- ============ WORKFLOW ============ -->
+        <section class="tab-panel" id="tab-workflow" role="tabpanel" hidden>
+          <div class="card">
+            <h2>Incident-to-review pipeline</h2>
+            <div class="field-grid">
+              <label>Current stage
+                <select id="wf-stage">
+                  <option value="">Select…</option>
+                  <option>Detect</option>
+                  <option>Triage &amp; contain</option>
+                  <option>Impact assessment</option>
+                  <option>Notify legal / regulator / insurer</option>
+                  <option>Claim submission</option>
+                  <option>Recovery</option>
+                  <option>Follow-up actions</option>
+                  <option>Post-incident review</option>
+                  <option>Closed</option>
+                </select>
+              </label>
+            </div>
+            <ol class="pipeline" aria-label="Workflow stages">
+              <li>Detect</li><li>Triage</li><li>Impact</li><li>Notify</li><li>Claim</li><li>Recover</li><li>Follow-up</li><li>Review</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h2>Follow-ups</h2>
+            <div class="followup-form">
+              <input type="text" id="followup-title" placeholder="Action, e.g. Enforce MFA on VPN">
+              <select id="followup-owner">
+                <option>Technical</option><option>Legal</option><option>Board</option>
+                <option>Insurance</option><option>Finance</option><option>Comms</option>
+              </select>
+              <input type="date" id="followup-due">
+              <select id="followup-status"><option>Open</option><option>In progress</option><option>Done</option></select>
+              <input type="text" id="followup-notes" placeholder="Notes">
+              <button type="button" class="btn btn-primary" id="followup-add">Add</button>
+            </div>
+            <div id="followup-list" class="followup-list"></div>
+          </div>
+
+          <div class="card">
+            <h2>Next reviews</h2>
+            <div class="field-grid">
+              <label>Next quarterly review <input type="date" id="review_quarterly"></label>
+              <label>Next renewal review <input type="date" id="review_renewal"></label>
+              <label>Post-incident review <input type="date" id="review_post"></label>
+              <label>Policy expiry <input type="date" id="policy_expiry_2" disabled aria-describedby="policy_expiry_note"></label>
+            </div>
+            <p class="mini-note" id="policy_expiry_note">The policy expiry date is taken from the Intake tab and shown here for scheduling.</p>
+            <label class="block-label">Review notes
+              <textarea id="review_notes" rows="3" placeholder="Agenda, attendees, open decisions…"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <!-- ============ COORDINATION ============ -->
+        <section class="tab-panel" id="tab-coordination" role="tabpanel" hidden>
+          <div class="card table-card">
+            <h2>Who does what</h2>
+            <p class="section-desc">During an incident, Boards decide, Legal protects and directs, Technical contains and evidences. This matrix keeps the three from colliding.</p>
+            <div class="table-scroll">
+              <table class="matrix">
+                <thead><tr><th>Workstream</th><th>Owns</th><th>Decisions</th><th>Documents</th><th>Cadence</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Board</strong></td><td>Accountability, risk appetite, stakeholder trust</td><td>Materiality, disclosure, ransom stance, spend above authority</td><td>Board minutes, materiality memo, communications approval</td><td>Brief within 24h, then daily until contained</td></tr>
+                  <tr><td><strong>Legal</strong></td><td>Privilege, notification duties, regulatory and insurer engagement</td><td>Notification triggers, counsel engagement, privilege boundaries, contracts</td><td>Privilege log, notification drafts, regulator correspondence, claim file</td><td>Daily during incident; review each notification clock</td></tr>
+                  <tr><td><strong>Technical</strong></td><td>Detection, containment, eradication, recovery, evidence</td><td>Isolation scope, credential resets, restore sequence, IOCs</td><td>Incident log, evidence register, forensic report, restore validation</td><td>Shift handovers; 4-hour status until contained</td></tr>
+                  <tr><td><strong>Insurance</strong></td><td>Policy notice, vendor pre-approval, claim evidence</td><td>Which policy/limit responds, vendor approvals, reservation of rights</td><td>Notice letters, cost tracker, claim submission pack</td><td>Notice per policy deadline; weekly claim update</td></tr>
+                  <tr><td><strong>Communications</strong></td><td>Internal and external messaging</td><td>Who to tell, when, and in what words</td><td>Holding statements, Q&amp;A, customer letter, call-centre script</td><td>Aligned to legal notification timeline</td></tr>
+                  <tr><td><strong>Finance</strong></td><td>Cost capture, cash, business continuity funding</td><td>Reserve estimates, payment approvals</td><td>Cost ledger by category, BI model, insurance recoveries</td><td>Daily during incident; monthly thereafter</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Coordination notes</h2>
+            <div class="field-grid">
+              <label>Next coordination meeting <input type="date" id="coord_next_meeting"></label>
+              <label>Incident commander <input type="text" id="coord_commander" placeholder="Name / role"></label>
+            </div>
+            <div class="field-grid">
+              <label>Board <textarea id="coord_board" rows="3" placeholder="Decisions needed, disclosure position…"></textarea></label>
+              <label>Legal <textarea id="coord_legal" rows="3" placeholder="Counsel engaged, notification clocks…"></textarea></label>
+              <label>Technical <textarea id="coord_technical" rows="3" placeholder="Containment status, evidence, restore…"></textarea></label>
+              <label>Insurance <textarea id="coord_insurance" rows="3" placeholder="Policy noticed, vendors approved, claim status…"></textarea></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ MARKETS ============ -->
+        <section class="tab-panel" id="tab-markets" role="tabpanel" hidden>
+          <div class="card">
+            <h2>Insurance players by region</h2>
+            <p class="section-desc">A starter directory of insurers, brokers and specialist capacity active around East Africa and beyond. It is a research shortlist, not an endorsement: confirm current cyber appetite, licensing and capacity directly with each one.</p>
+            <div class="market-filters">
+              <label>Region
+                <select id="market-region">
+                  <option value="">All regions</option>
+                  <option>Uganda</option><option>Kenya</option><option>Tanzania</option>
+                  <option>Rwanda</option><option>Nigeria</option><option>South Africa</option>
+                  <option>Africa-wide</option><option>Global</option>
+                </select>
+              </label>
+              <label>Type
+                <select id="market-type">
+                  <option value="">All types</option>
+                  <option>Insurer</option><option>Broker</option><option>Specialty / MGA</option>
+                  <option>Reinsurer</option><option>Capacity / global insurer</option>
+                </select>
+              </label>
+              <label>Search <input type="search" id="market-search" placeholder="Name or note…"></label>
+            </div>
+            <div id="market-regulators" class="regulator-note"></div>
+            <div id="market-list" class="market-list"></div>
+          </div>
+          <div class="card">
+            <h2>Your shortlist</h2>
+            <ul id="market-shortlist" class="plain-list"><li class="muted">Tick players in the list to shortlist them.</li></ul>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-col">
+        <div class="card score-card">
+          <h2>Readiness summary</h2>
+          <div class="score-hero"><span id="score-value">--</span><span class="score-suffix">/100</span></div>
+          <p id="tier" class="tier" data-tier="">Not yet assessed</p>
+          <div class="progress" role="progressbar" aria-label="Readiness score" aria-valuemin="0" aria-valuemax="100">
+            <div id="score-bar" class="progress-fill"></div>
+          </div>
+          <p id="answered-line" class="answered-line">0 of 40 controls answered</p>
+          <ul id="domain-list" class="domain-list"></ul>
+          <p id="critical-note" class="critical-note" hidden></p>
+        </div>
+
+        <div class="card">
+          <h2>Export &amp; share</h2>
+          <div class="btn-stack">
+            <button type="button" id="btn-report" class="btn btn-primary">Generate full report</button>
+            <button type="button" id="btn-print" class="btn">Print / Save as PDF</button>
+            <button type="button" id="btn-md" class="btn">Download Markdown</button>
+            <button type="button" id="btn-json" class="btn">Download JSON</button>
+            <button type="button" id="btn-email" class="btn">Email report</button>
+            <button type="button" id="btn-copy" class="btn">Copy summary</button>
+            <label class="btn btn-ghost file-btn advisor-only">Import submission
+              <input type="file" id="import-json" accept="application/json,.json" hidden>
+            </label>
+            <hr>
+            <button type="button" id="btn-sample" class="btn btn-ghost">Load example</button>
+            <button type="button" id="btn-save" class="btn btn-ghost">Save draft in browser</button>
+            <button type="button" id="btn-load" class="btn btn-ghost">Load saved draft</button>
+            <button type="button" id="btn-clear" class="btn btn-ghost danger">Clear all data</button>
+          </div>
+          <p id="action-note" class="action-note" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="card">
+          <h2>Top recommendations</h2>
+          <ol id="rec-list" class="rec-list">
+            <li class="muted">Answer the questionnaire to see prioritised recommendations.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <section id="report" class="report" aria-live="polite"></section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>© 2026 Ben Boyd Consult · Cyber Insurance Advocacy led by Musoke David, Principal Cyber Risk Advisor (CCIS).</p>
+      <p class="disclaimer">Decision-support tool only. Not insurance advice, a binding underwriting decision, or legal advice. Verify policy wording, licensing and notification duties with your insurer, broker and counsel.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
